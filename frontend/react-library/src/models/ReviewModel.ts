@@ -1,4 +1,4 @@
-class ReviewModel{
+class ReviewModel {
     id: number;
     userEmail: string;
     date: string;
@@ -7,7 +7,8 @@ class ReviewModel{
     reviewDescription?: string;
 
     constructor(id: number, userEmail: string, date: string, 
-        rating: number, book_id: number, reviewDescription: string ){
+        rating: number, book_id: number, reviewDescription: string) {
+            
             this.id = id;
             this.userEmail = userEmail;
             this.date = date;

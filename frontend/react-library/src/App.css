@@ -52,7 +52,3 @@ background-color: #0e76a8 ;
     pointer-events: none;
     cursor: default;
  }
-
-.carousel-item {
-    transition: transform 0.6s ease-in-out !important;
-}
