@@ -4,6 +4,7 @@ import HistoryModel from '../../../models/HistoryModel';
 import { Pagination } from '../../Utils/Pagination';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
 import { useAuth0 } from '@auth0/auth0-react';
+import { apiUrl } from '../../../lib/api';
 
 export const HistoryPage = () => {
     
@@ -21,7 +22,7 @@ export const HistoryPage = () => {
     useEffect(() => {
         const fetchUserHistory = async () => {
             if (isAuthenticated) {
-                const url = `http://localhost:8080/api/histories/search/findBooksByUserEmail?userEmail=${user?.email}&page=${currentPage - 1}&size=5`;
+                const url = apiUrl(`/api/histories/search/findBooksByUserEmail?userEmail=${user?.email}&page=${currentPage - 1}&size=5`);
                 const requestOptions = {
                     method: 'GET',
                     headers: {

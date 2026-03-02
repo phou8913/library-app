@@ -8,6 +8,7 @@ import { LatestReviews } from "./LatestReviews";
 
 import ReviewRequestModel from "../../models/ReviewRequestModel";
 import { useAuth0 } from "@auth0/auth0-react";
+import { apiUrl } from '../../lib/api';
 
 export const BookCheckoutPage = () => {
 
@@ -38,7 +39,7 @@ export const BookCheckoutPage = () => {
 
     useEffect(() => {
         const fetchBook = async () => {
-            const baseUrl: string = `http://localhost:8080/api/books/${bookId}`;
+            const baseUrl: string = apiUrl(`/api/books/${bookId}`);
 
             const response = await fetch(baseUrl);
 
@@ -70,7 +71,7 @@ export const BookCheckoutPage = () => {
 
     useEffect(() => {
         const fetchBookReviews = async () => {
-            const reviewUrl: string = `http://localhost:8080/api/reviews/search/findByBookId?bookId=${bookId}`;
+            const reviewUrl: string = apiUrl(`/api/reviews/search/findByBookId?bookId=${bookId}`);
 
             const responseReviews = await fetch(reviewUrl);
 
@@ -117,7 +118,7 @@ export const BookCheckoutPage = () => {
         const fetchUserReviewBook = async () => {
             if (isAuthenticated) {
                 const accessToken = await getAccessTokenSilently();
-                const url = `http://localhost:8080/api/reviews/secure/user/book?bookId=${bookId}`;
+                const url = apiUrl(`/api/reviews/secure/user/book?bookId=${bookId}`);
                 const requestOptions = {
                     method: 'GET',
                     headers: {
@@ -144,7 +145,7 @@ export const BookCheckoutPage = () => {
         const fetchUserCurrentLoansCount = async () => {
             if (isAuthenticated) {
                 const accessToken = await getAccessTokenSilently();
-                const url = `http://localhost:8080/api/books/secure/currentloans/count`;
+                const url = apiUrl('/api/books/secure/currentloans/count');
                 const requestOptions = {
                     method: 'GET',
                     headers: { 
@@ -171,7 +172,7 @@ export const BookCheckoutPage = () => {
         const fetchUserCheckedOutBook = async () => {
             if (isAuthenticated) {
                 const accessToken = await getAccessTokenSilently();
-                const url = `http://localhost:8080/api/books/secure/ischeckedout/byuser?bookId=${bookId}`;
+                const url = apiUrl(`/api/books/secure/ischeckedout/byuser?bookId=${bookId}`);
                 const requestOptions = {
                     method: 'GET',
                     headers: {
@@ -212,7 +213,7 @@ export const BookCheckoutPage = () => {
 
     async function checkoutBook() {
         const accessToken = await getAccessTokenSilently();
-        const url = `http://localhost:8080/api/books/secure/checkout?bookId=${book?.id}`;
+        const url = apiUrl(`/api/books/secure/checkout?bookId=${book?.id}`);
         const requestOptions = {
             method: 'PUT',
             headers: {
@@ -234,7 +235,7 @@ export const BookCheckoutPage = () => {
         }
 
         const reviewRequestModel = new ReviewRequestModel(starInput, bookId, reviewDescription);
-        const url = `http://localhost:8080/api/reviews/secure`;
+        const url = apiUrl('/api/reviews/secure');
         const accessToken = await getAccessTokenSilently();
         const requestOptions = {
             method: 'POST',

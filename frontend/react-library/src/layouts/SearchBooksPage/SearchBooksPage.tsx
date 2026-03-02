@@ -3,6 +3,7 @@ import BookModel from '../../models/BookModel';
 import { Pagination } from '../Utils/Pagination';
 import { SpinnerLoading } from '../Utils/SpinnerLoading';
 import { SearchBook } from './components/SearchBook';
+import { apiUrl } from '../../lib/api';
 
 export const SearchBooksPage = () => {
 
@@ -19,7 +20,7 @@ export const SearchBooksPage = () => {
 
     useEffect(() => {
         const fetchBooks = async () => {
-            const baseUrl: string = "http://localhost:8080/api/books";
+            const baseUrl: string = apiUrl('/api/books');
 
             let url: string = '';
 

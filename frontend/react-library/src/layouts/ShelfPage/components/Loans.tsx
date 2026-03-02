@@ -4,6 +4,7 @@ import ShelfCurrentLoans from '../../../models/ShelfCurrentLoans';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
 import { LoansModal } from './LoansModal';
 import { useAuth0 } from '@auth0/auth0-react';
+import { apiUrl } from '../../../lib/api';
 
 export const Loans = () => {
     
@@ -19,7 +20,7 @@ export const Loans = () => {
         const fetchUserCurrentLoans = async () => {
             if (isAuthenticated) {
                 const accessToken = await getAccessTokenSilently();
-                const url = `http://localhost:8080/api/books/secure/currentloans`;
+                const url = apiUrl('/api/books/secure/currentloans');
                 const requestOptions = {
                     method: 'GET',
                     headers: {
@@ -60,7 +61,7 @@ export const Loans = () => {
     }
 
     async function returnBook(bookId: number) {
-        const url = `http://localhost:8080/api/books/secure/return?bookId=${bookId}`;
+        const url = apiUrl(`/api/books/secure/return?bookId=${bookId}`);
         const accessToken = await getAccessTokenSilently();
         const requestOptions = {
             method: 'PUT',
@@ -77,7 +78,7 @@ export const Loans = () => {
     }
 
     async function renewLoan(bookId: number) {
-        const url = `http://localhost:8080/api/books/secure/renew/loan?bookId=${bookId}`;
+        const url = apiUrl(`/api/books/secure/renew/loan?bookId=${bookId}`);
         const accessToken = await getAccessTokenSilently();
         const requestOptions = {
             method: 'PUT',

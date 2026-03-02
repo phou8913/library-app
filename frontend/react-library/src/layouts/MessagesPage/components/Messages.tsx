@@ -3,6 +3,7 @@ import MessageModel from '../../../models/MessageModel';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
 import { Pagination } from '../../Utils/Pagination';
 import { useAuth0 } from '@auth0/auth0-react';
+import { apiUrl } from '../../../lib/api';
 
 export const Messages = () => {
 
@@ -22,7 +23,7 @@ export const Messages = () => {
         const fetchUserMessages = async () => {
             if (isAuthenticated) {
                 const accessToken = await getAccessTokenSilently();
-                const url = `http://localhost:8080/api/messages/search/findByUserEmail?userEmail=${user?.email}&page=${currentPage - 1}&size=${messagesPerPage}`;
+                const url = apiUrl(`/api/messages/search/findByUserEmail?userEmail=${user?.email}&page=${currentPage - 1}&size=${messagesPerPage}`);
                 const requestOptions = {
                     method: 'GET',
                     headers: {

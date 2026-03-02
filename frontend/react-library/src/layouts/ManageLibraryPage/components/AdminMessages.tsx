@@ -5,6 +5,7 @@ import { Pagination } from '../../Utils/Pagination';
 import { SpinnerLoading } from '../../Utils/SpinnerLoading';
 import { AdminMessage } from './AdminMessage';
 import { useAuth0 } from '@auth0/auth0-react';
+import { apiUrl } from '../../../lib/api';
 
 export const AdminMessages = () => {
     
@@ -29,7 +30,7 @@ export const AdminMessages = () => {
         const fetchUserMessages = async () => {
             if (isAuthenticated) {
                 const accessToken = await getAccessTokenSilently();
-                const url = `http://localhost:8080/api/messages/search/findByClosed?closed=false&page=${currentPage - 1}&size=${messagesPerPage}`;
+                const url = apiUrl(`/api/messages/search/findByClosed?closed=false&page=${currentPage - 1}&size=${messagesPerPage}`);
                 const requestOptions = {
                     method: 'GET',
                     headers: {
@@ -71,7 +72,7 @@ export const AdminMessages = () => {
 
 
     async function submitResponseToQuestion(id: number, response: string) {
-        const url = `http://localhost:8080/api/messages/secure/admin/message`;
+        const url = apiUrl('/api/messages/secure/admin/message');
         const accessToken = await getAccessTokenSilently();
         if (isAuthenticated && id !== null && response !== '') {
             const messageAdminRequestModel: AdminMessageRequest = new AdminMessageRequest(id, response);

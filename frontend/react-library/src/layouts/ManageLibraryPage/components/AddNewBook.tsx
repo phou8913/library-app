@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import AddBookRequest from '../../../models/AddBookRequest';
 import { useAuth0 } from '@auth0/auth0-react';
+import { apiUrl } from '../../../lib/api';
 
 export const AddNewBook = () => {
 
@@ -40,7 +41,7 @@ export const AddNewBook = () => {
     }
 
     async function submitNewBook() {
-        const url = `http://localhost:8080/api/admin/secure/add/book`;
+        const url = apiUrl('/api/admin/secure/add/book');
         const accessToken = await getAccessTokenSilently();
         if (isAuthenticated && title !== '' && author !== '' && category !== 'Category' 
             && description !== '' && copies >= 0) {

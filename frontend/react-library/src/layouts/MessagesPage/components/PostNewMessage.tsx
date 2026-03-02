@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import MessageModel from '../../../models/MessageModel';
 import { useAuth0 } from '@auth0/auth0-react';
+import { apiUrl } from '../../../lib/api';
 
 export const PostNewMessage = () => {
     
@@ -11,7 +12,7 @@ export const PostNewMessage = () => {
     const [displaySuccess, setDisplaySuccess] = useState(false);
 
     async function submitNewQuestion() {
-        const url = `http://localhost:8080/api/messages/secure/add/message`;
+        const url = apiUrl('/api/messages/secure/add/message');
         const accessToken = await getAccessTokenSilently();
         if (isAuthenticated && title !== '' && question !== '') {
             const messageRequestModel: MessageModel = new MessageModel(title, question);

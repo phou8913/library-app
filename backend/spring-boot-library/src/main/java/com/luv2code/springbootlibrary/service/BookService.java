@@ -133,8 +133,7 @@ public class BookService {
                 book.get().getDescription(),
                 book.get().getImg()
         );
-
-
+        historyRepository.save(history);
     }
 
     public void renewLoan(String userEmail, Long bookId) throws Exception {

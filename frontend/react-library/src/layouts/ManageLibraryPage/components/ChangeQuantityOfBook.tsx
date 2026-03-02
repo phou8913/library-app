@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import BookModel from "../../../models/BookModel";
 import { useAuth0 } from "@auth0/auth0-react";
+import { apiUrl } from '../../../lib/api';
 
 export const ChangeQuantityOfBook: React.FC<{ book: BookModel, deleteBook: any }> = (props, key) => {
     
@@ -17,7 +18,7 @@ export const ChangeQuantityOfBook: React.FC<{ book: BookModel, deleteBook: any }
     }, []);
 
     async function increaseQuantity() {
-        const url = `http://localhost:8080/api/admin/secure/increase/book/quantity?bookId=${props.book?.id}`;
+        const url = apiUrl(`/api/admin/secure/increase/book/quantity?bookId=${props.book?.id}`);
         const accessToken = await getAccessTokenSilently();
         const requestOptions = {
             method: 'PUT',
@@ -36,7 +37,7 @@ export const ChangeQuantityOfBook: React.FC<{ book: BookModel, deleteBook: any }
     }
 
     async function decreaseQuantity() {
-        const url = `http://localhost:8080/api/admin/secure/decrease/book/quantity?bookId=${props.book?.id}`;
+        const url = apiUrl(`/api/admin/secure/decrease/book/quantity?bookId=${props.book?.id}`);
         const accessToken = await getAccessTokenSilently();
         const requestOptions = {
             method: 'PUT',
@@ -55,7 +56,7 @@ export const ChangeQuantityOfBook: React.FC<{ book: BookModel, deleteBook: any }
     }
 
     async function deleteBook() {
-        const url = `http://localhost:8080/api/admin/secure/delete/book?bookId=${props.book?.id}`;
+        const url = apiUrl(`/api/admin/secure/delete/book?bookId=${props.book?.id}`);
         const accessToken = await getAccessTokenSilently();
         const requestOptions = {
             method: 'DELETE',
