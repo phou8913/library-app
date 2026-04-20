@@ -17,11 +17,15 @@
     "react-dom": "^18.2.0",
     "react-router-dom": "^5.3.3",
     "react-scripts": "5.0.1",
+    "@stripe/react-stripe-js": "^2.8.0",
+    "@stripe/stripe-js": "^4.10.0",
     "typescript": "^4.7.4",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "react-scripts start",
+    "start": "set \"HTTPS=true\" && set \"REACT_APP_API_BASE_URL=https://localhost:8443\" && react-scripts start",
+    "start:https": "set \"HTTPS=true\" && set \"REACT_APP_API_BASE_URL=https://localhost:8443\" && react-scripts start",
+    "start:http": "set \"HTTPS=false\" && set \"REACT_APP_API_BASE_URL=https://localhost:8443\" && react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"

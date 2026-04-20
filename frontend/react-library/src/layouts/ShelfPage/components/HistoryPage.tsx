@@ -93,12 +93,12 @@ export const HistoryPage = () => {
                                 </div>
                                 <div className='col'>
                                         <div className='card-body'>
-                                            <h5 className='card-title'> {history.author} </h5>
-                                            <h4>{history.title}</h4>
-                                            <p className='card-text'>{history.description}</p>
+                                            <h5 className='card-title'> {history.author || 'Unknown author'} </h5>
+                                            <h4>{history.title || 'Untitled book'}</h4>
+                                            <p className='card-text'>{history.description || 'No description available.'}</p>
                                             <hr/>
-                                            <p className='card-text'> Checked out on: {history.checkoutDate}</p>
-                                            <p className='card-text'> Returned on: {history.returnedDate}</p>
+                                            <p className='card-text'> Checked out on: {history.checkoutDate || 'N/A'}</p>
+                                            <p className='card-text'> Returned on: {history.returnedDate || 'N/A'}</p>
                                         </div>
                                 </div>
                             </div>

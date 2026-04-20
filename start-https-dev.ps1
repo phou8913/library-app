@@ -4,10 +4,6 @@ $repoRoot = Split-Path -Parent $MyInvocation.MyCommand.Path
 $frontendDir = Join-Path $repoRoot 'frontend\react-library'
 $backendDir = Join-Path $repoRoot 'backend\spring-boot-library'
 
-$certPath = Join-Path $frontendDir 'ssl-localhost\localhost.crt'
-$keyPath = Join-Path $frontendDir 'ssl-localhost\localhost.key'
-$apiBaseUrl = 'https://localhost:8443'
-
 function Stop-ProcessesOnPort {
     param(
         [Parameter(Mandatory = $true)]
@@ -52,31 +48,23 @@ function Stop-ProcessesOnPort {
     Start-Sleep -Milliseconds 500
 }
 
-if (-not (Test-Path $certPath)) {
-    Write-Error "Missing certificate file: $certPath"
-}
-
-if (-not (Test-Path $keyPath)) {
-    Write-Error "Missing private key file: $keyPath"
-}
-
 Stop-ProcessesOnPort -Port 8443
 Stop-ProcessesOnPort -Port 3000
 
 $backendCommand = @"
 Set-Location '$backendDir'
-`$env:SERVER_PORT = '8443'
-`$env:SERVER_SSL_ENABLED = 'true'
-`$env:SERVER_SSL_CERTIFICATE = '$certPath'
-`$env:SERVER_SSL_CERTIFICATE_PRIVATE_KEY = '$keyPath'
+Remove-Item Env:SERVER_SSL_CERTIFICATE -ErrorAction SilentlyContinue
+Remove-Item Env:SERVER_SSL_CERTIFICATE_PRIVATE_KEY -ErrorAction SilentlyContinue
+Remove-Item Env:SERVER_SSL_KEY_STORE -ErrorAction SilentlyContinue
+Remove-Item Env:SERVER_SSL_KEY_STORE_PASSWORD -ErrorAction SilentlyContinue
+Remove-Item Env:SERVER_SSL_KEY_STORE_TYPE -ErrorAction SilentlyContinue
+Remove-Item Env:SERVER_SSL_KEY_ALIAS -ErrorAction SilentlyContinue
 .\mvnw.cmd spring-boot:run
 "@
 
 $frontendCommand = @"
 Set-Location '$frontendDir'
-`$env:HTTPS = 'true'
-`$env:REACT_APP_API_BASE_URL = '$apiBaseUrl'
-npx react-scripts start
+npm start
 "@
 
 Start-Process powershell -ArgumentList '-NoExit', '-Command', $backendCommand | Out-Null

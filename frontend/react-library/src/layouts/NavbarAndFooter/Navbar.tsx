@@ -61,6 +61,11 @@ export const Navbar = () => {
                 <NavLink className='nav-link' to='/shelf'>Shelf</NavLink>
               </li>
             }
+            {isAuthenticated &&
+              <li className='nav-item'>
+                <NavLink className='nav-link' to='/fees'>Pay fees</NavLink>
+              </li>
+            }
             
             {isAuthenticated && roles?.includes('admin') &&
               <li className='nav-item'>

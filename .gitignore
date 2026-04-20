@@ -9,6 +9,9 @@ Thumbs.db
 *.code-workspace
 
 # ===== Frontend =====
+node_modules/
+package-lock.json
+package.json
 frontend/**/node_modules/
 frontend/**/build/
 frontend/**/dist/
@@ -22,6 +25,11 @@ backend/**/target/
 backend/**/.classpath
 backend/**/.project
 backend/**/.settings/
+backend/**/src/main/resources/*.p12
+backend/**/src/main/resources/*.jks
+backend/**/src/main/resources/*.cer
+backend/**/src/main/resources/application-local.properties
+backend/**/src/main/resources/application-dev.properties
 
 # ===== Logs & Temp =====
 logs/

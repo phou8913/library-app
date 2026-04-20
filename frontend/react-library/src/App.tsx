@@ -13,6 +13,7 @@ import { ManageLibraryPage } from './layouts/ManageLibraryPage/ManageLibraryPage
 import { Auth0Provider, withAuthenticationRequired } from '@auth0/auth0-react';
 import { auth0Config } from './lib/auth0Config';
 import LoginPage from './Auth/LoginPage';
+import { PaymentPage } from './layouts/PaymentPage/PaymentPage';
 
 const Auth0ProviderWithHistory = ({ children }: { children: React.ReactNode }) => {
   const history = useHistory();
@@ -73,6 +74,7 @@ export const App = () => {
           <SecureRoute path='/shelf' component={ShelfPage} />
           <SecureRoute path='/messages' component={MessagesPage} />
           <SecureRoute path='/admin' component={ManageLibraryPage} />
+          <SecureRoute path='/fees' component={PaymentPage} />
 
         </Switch>
       </div>
